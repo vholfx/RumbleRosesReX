@@ -1,6 +1,66 @@
 # Rumble Roses XX Recomp
 
-[Download the latest release](https://github.com/fjdiazt/RumbleRosesReX/releases/latest) · [Fork changelog](https://github.com/fjdiazt/RumbleRosesReX/blob/main/CHANGELOG.md) · [Installation](#install) · [Controls](#controls)
+[Download the latest release](https://github.com/fjdiazt/RumbleRosesReX/releases/latest) · [Full changelog](https://github.com/fjdiazt/RumbleRosesReX/blob/main/CHANGELOG.md) · [Installation](#install) · [Controls](#controls)
+
+## Fork changelog
+
+### Unreleased · 2026-12-20
+
+- **Native VSync** ([draft PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22)). F4 now changes display synchronization without changing the game's 60 Hz timing. Manual verification of the saved setting after a restart is pending.
+- **Scripted tests** ([draft PR #21](https://github.com/360recomper/RumbleRosesReX/pull/21)). Scripted input disables controller vibration. Normal play keeps vibration enabled.
+- **Free camera on freeze** ([PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20)). Enable this option in F4 in the base game. Press **Back** to freeze and move the camera, then press **Back** again to resume from that view. Player one's movement follows the camera. Quick settings preserve the camera and freeze state.
+
+All three changes are on fork main and pending upstream review.
+
+**Documentation.** Restored the fork changelog here. The [full changelog](CHANGELOG.md) groups changes by release. [Contributor instructions](AGENTS.md) cover maintaining both changelogs and keeping the desktop responsive during tests.
+
+### v1.7.0 and earlier
+
+**v1.7.0** speeds up loading, adds Infinite time and puts both teams’ cheats side by side. Title Update 2 now supports all team cheats and automatic wrestler mesh selection for subdivision.
+
+This fork adds the following changes to [Rumble Roses XX Recomp v1.5c](https://github.com/360recomper/RumbleRosesReX/tree/d43dfcef3e9890d94c5022b4b0f350b15a6f556d).
+
+- **Faster loading** ([fork PR #1](https://github.com/fjdiazt/RumbleRosesReX/pull/1), [#2](https://github.com/fjdiazt/RumbleRosesReX/pull/2), [#3](https://github.com/fjdiazt/RumbleRosesReX/pull/3)). The base game and Title Update 2 now read files faster, batch character and costume loading, and decompress assets natively on supported game images. All three run automatically without launcher or F4 settings. Adapted from [shengsi0928’s loading research](https://github.com/shengsi0928/RumbleRosesReX/commit/c4a10924a5a130538d4a0cd0807ff366c26a8662).
+- **Wrestler subdivision** ([PR #18](https://github.com/360recomper/RumbleRosesReX/pull/18)). The native renderer now finds supported body and clothing meshes for each wrestler in the base game and Title Update 2. It reuses texture coordinates and colors across frames. F5 toggles subdivision, which defaults to off. In F4, choose layers and 2× to 4× edge divisions, inspect wireframes and display FPS or triangle counts.
+- **Experimental D3D12 graphics** ([PR #17](https://github.com/360recomper/RumbleRosesReX/pull/17)). Native D3D12 offers DLAA and DLSS 5 for both discs, with or without TU2. Temporal starts off. Each native executable has its own SHA-256 in the graphics manifest. Install matching components in the launcher and switch modes in Settings or F4.
+- **Japanese discs and voices** ([PR #16](https://github.com/360recomper/RumbleRosesReX/pull/16)). Japanese discs use English menus and Japanese voices by default. USA installations can import Japanese voices, opening and credits from a Japanese ISO or extracted folder and switch back offline. Native D3D12 builds shaders from the installed disc’s own startup pack. Changing voices keeps the cache intact.
+- **Match testing.** The match probe now includes input scripts for Tag, Street Fight and PHM. A virtual controller script supports live F4 tests. See [AGENTS.md](AGENTS.md) for setup.
+- **Fork updates.** The launcher checks this fork for game releases. GitHub Actions checks the launcher, free camera and SDK patch on main.
+- **Local build.** One command builds the native-capable base game, Title Update 2 and launcher from the same commit, then verifies one ZIP and checks every DLL against its source. Repeat builds keep the shader tool self-contained and support FidelityFX paths with spaces. Publishing requires a separate command, a matching version tag and passing checks. See [BUILDING.md](BUILDING.md).
+- **Cheats in F4 and launcher Settings** ([PR #15](https://github.com/360recomper/RumbleRosesReX/pull/15)). Open Cheats to compare Player 1 and Player 2 side by side. On a controller, use left and right to switch teams and A to cycle Humiliation gain. Unlock everything, Infinite money, Infinite time and Keep Super Star unlocked work independently. Team cheats apply to the selected team, including CPU wrestlers and tag partners. This fork adds full Title Update 2 support for team cheats, including submissions, pins, knockouts, reversals, grapple escapes and humiliation gain. Defensive cheats take priority when settings conflict.
+  - **Unlock everything**. Unlocks costumes, items and characters for both teams.
+  - **Infinite money**. Keeps the balance at 9,999,999.
+  - **Infinite time**. Removes the match time limit in the base game and TU2. Turning it off restores the original limit.
+  - **Keep Super Star unlocked**. Moved from Saves to launcher Settings → Cheats. Existing preferences and save backups stay in place.
+  - **Enable cheats**. Switch Player 1 and Player 2 cheats on or off together without losing selections. Defaults to on.
+  - **Infinite health**. Restores overall and body-part health.
+  - **Infinite finishing moves**. Keeps four charges for Killer, Lethal and H-Moves. Normal move conditions still apply. Replaces the old human-only `infinite_special` setting.
+  - **Infinite submission endurance**. Keeps the submission timer from expiring. The wrestler can still struggle free.
+  - **Humiliation gain**. Sets how much your moves add to the opponent’s H-gauge. Choose Off, x2, x4 or Max. Max fills it on the first move that raises it.
+  - **Prevent humiliation**. Keeps your H-gauge empty, even against Max.
+  - **Prevent KO**. Lets you take damage without losing by knockout.
+  - **Prevent pinfall**. Kicks out at the deciding count if you haven’t already escaped.
+  - **Prevent submission**. Escapes the hold when the submission timer runs out.
+  - **Instant pin escape**. Kicks out at the first opportunity.
+  - **Instant submission escape**. Breaks free as soon as the game checks the hold.
+  - **Auto reversal**. Automatically counters eligible attacks, even against Prevent reversals.
+  - **Prevent reversals**. Stops opponents from reversing your attacks.
+  - **Prevent grapple escape**. Stops standing grapples from timing out. Follow-up moves still work.
+  - **Prevent pin escape**. Stops opponents from kicking out of your pins.
+  - **Prevent submission escape**. Stops opponents from struggling out of your holds. To hold until you release, enable Infinite submission endurance for the opponent and leave their Instant submission escape off.
+- **Title Update 2 for USA and Japanese discs** ([PR #9](https://github.com/360recomper/RumbleRosesReX/pull/9)). Setup finds the matching package in loose files or ZIPs, including multi-region archives. Both editions follow your renderer choice, default to Native and keep TU2 active during Emulated fallback. Remove the update in Setup to return to the original game.
+- **Save match photos.** With the update installed, buy the Digital Camera in the Shop. Pause a match, press **Back**, then **A** to save a photo.
+- **Free camera in the base game** ([PR #14](https://github.com/360recomper/RumbleRosesReX/pull/14)). [Free camera demo (30 s, 720p MP4)](https://raw.githubusercontent.com/fjdiazt/RumbleRosesReX/54da9b293ccbb25dd02aa8513dda5ebea360d09f/free-camera.mp4). Press **R3** to fly the camera in a match, Locker Room or Photo Shoot. Use **D-pad Left/Right** to orbit wrestlers, **Up** to detach without moving the camera, **Y/B** to zoom and **X** to reset.
+- **Frame stepping and photos.** Press **Back** to freeze or resume and tap **D-pad Down** to advance one tick. Hold to repeat. Free camera hides the HUD on entry. **L3** toggles it while framing a shot. **R3** restores the previous HUD setting on exit. With free camera active, **A** saves a HUD-free photo to **Game Snapshot**, even while frozen. These controls work without Title Update 2.
+- **Free camera screenshots** ([PR #14](https://github.com/360recomper/RumbleRosesReX/pull/14)). In the base game, press **A** in free camera to save a 1280×720 photo to **Game Snapshot** and a HUD-free PNG at the internal render resolution in `screenshots/` beside `saves/`. At 2×, the PNG is 2560×1440. **F4 → Save PNG screenshots** is on by default. Turn it off to keep only the in-game photo.
+- **Larger F4 menu on high-resolution displays** ([PR #10](https://github.com/360recomper/RumbleRosesReX/pull/10)). **Auto** follows window height and Windows display scaling, typically doubling the menu size at 4K. Choose **100%–300%** in F4 or **Settings → F4 menu scale** in the launcher. Both share your saved choice.
+- **F4 controller navigation** ([PR #11](https://github.com/360recomper/RumbleRosesReX/pull/11)). **Back + Start** opens Quick settings in controller mode. Press it again to close, or select **Close menu** beside **Quit game**. Releasing Back first no longer sends Start to the game. **F4** opens the menu with mouse dropdowns. Press **A** or **D-pad Left/Right** to switch between D3D12 and Vulkan. Quick settings keep focus when values change, even with the mouse pointer over the menu.
+- **Settings persistence** ([PR #12](https://github.com/360recomper/RumbleRosesReX/pull/12)). Reset settings stay saved after a restart and later edits. When settings are missing, the launcher shows the same 720p and 4× defaults as F4. It also preserves 8× filtering.
+- **F4 → Game options** ([PR #13](https://github.com/360recomper/RumbleRosesReX/pull/13)). In the base game, skip or swap entrances, use the Fantasia entrance in Queen’s Match, or select Non-Non (Black Belt Demon) and Sebastian (Mistress) in Exhibition. All five shortcuts start off, save independently and show the gamepad shortcut. Unlock the corresponding wrestler first or enable **Unlock everything**.
+  - **Customize sliders** ([PR #13](https://github.com/360recomper/RumbleRosesReX/pull/13)). In the base game, **Unlock sliders** opens locked tabs and lets you edit wrestler height. **Unlock range** lets body and muscle sliders go below 0% and above 100% and extends height to 155–190 cm. **Unlock visual clamping** shows extended values on the next model load. Reopen Customize after changing access or range. Extreme edits can distort models, affect abilities and persist in saves.
+- **Launcher build.** Fixed two build errors in the optional DLSS 5 add-on code and updated the existing launcher smoke tests.
+
+---
 
 A native Windows PC port of **Rumble Roses XX** (Xbox 360), made by static recompilation.
 It runs the original game code natively. It is not an emulator.

@@ -23,7 +23,7 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 ### Documentation
 
 - Added guidance for keeping workstations responsive during builds, tests and game sessions.
-- Moved fork history from the README to this changelog. GitHub release notes now cover one version at a time.
+- Restored the [fork changelog at the top of the README](README.md#fork-changelog). This file keeps the full history by version. GitHub release notes cover one version at a time.
 
 ## v1.7.0
 
