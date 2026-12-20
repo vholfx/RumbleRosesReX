@@ -8,7 +8,7 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ### Performance
 
-- Merged [draft PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) into the fork. Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer reuses the vertex declaration within each draw. Both changes apply automatically and preserve the 60 Hz target. Upstream review and full gameplay validation remain pending.
+- Merged [PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) into the fork. Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer reuses the vertex declaration within each draw. Both changes apply automatically and preserve the 60 Hz target. Upstream review and full gameplay validation remain pending.
 
 ### Graphics
 

@@ -6,7 +6,7 @@
 
 ### Unreleased · 2026-12-20
 
-- **Frame CPU usage** ([draft PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23)). Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer also skips a duplicate vertex declaration lookup per draw. Both changes apply automatically.
+- **Frame CPU usage** ([PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23)). Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer also skips a duplicate vertex declaration lookup per draw. Both changes apply automatically.
 - **Native VSync** ([draft PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22)). F4 now changes display synchronization without changing the game's 60 Hz timing. Manual verification of the saved setting after a restart is pending.
 - **Scripted tests** ([draft PR #21](https://github.com/360recomper/RumbleRosesReX/pull/21)). Scripted input disables controller vibration. Normal play keeps vibration enabled.
 - **Free camera on freeze** ([PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20)). Enable this option in F4 in the base game. Press **Back** to freeze and move the camera, then press **Back** again to resume from that view. Player one's movement follows the camera. Quick settings preserve the camera and freeze state.
