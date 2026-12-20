@@ -6,6 +6,10 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ## Unreleased
 
+### Pending upstream
+
+- [PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20) adds **Free camera on freeze** to F4 in the base game. With this option enabled, Back freezes gameplay and enters free camera. Press Back again to resume with the same view. The option defaults to off.
+
 ### Documentation
 
 - Moved fork history from the README to this changelog. GitHub release notes now cover one version at a time.
