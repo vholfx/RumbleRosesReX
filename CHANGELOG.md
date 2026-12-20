@@ -10,9 +10,9 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 - Scripted tests now suppress controller vibration on all pads. Normal play keeps vibration enabled. [Draft PR #21](https://github.com/360recomper/RumbleRosesReX/pull/21) is pending upstream.
 
-### Pending upstream
+### Free camera
 
-- [PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20) adds **Free camera on freeze** to F4 in the base game. With this option enabled, Back freezes gameplay and enters free camera. Press Back again to leave the camera in place and return control to your wrestler. The option defaults to off.
+- Merged [PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20) into the fork. It remains open upstream. Enable **Free camera on freeze** in F4 in the base game to freeze gameplay and enter free camera with Back. Press Back again to leave the camera in place and return control to your wrestler. The option defaults to off.
   - Opening or closing Quick settings with F4 or Back + Start preserves the current camera and freeze state. Start pauses on release so either button can come first in the shortcut.
   - After resuming a match with the camera in place, player one's left stick moves the wrestler relative to the visible view.
 
