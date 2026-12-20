@@ -6,6 +6,10 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ## Unreleased
 
+### Graphics
+
+- Native F4 **VSync** now controls display synchronization without changing guest timing. If an older build saved `vsync = false`, see the [README](README.md) to restore 60 Hz timing. [Draft PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22) is pending upstream. Manual F4 and restart checks remain pending.
+
 ### Testing
 
 - Scripted tests now suppress controller vibration on all pads. Normal play keeps vibration enabled. [Draft PR #21](https://github.com/360recomper/RumbleRosesReX/pull/21) is pending upstream.
