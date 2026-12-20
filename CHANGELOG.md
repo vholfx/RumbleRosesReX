@@ -6,6 +6,10 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ## Unreleased
 
+### Performance
+
+- [Draft PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) awaits upstream review. It lets the Windows frame thread sleep while waiting for GPU command progress and reuses the vertex declaration within each native draw. These changes remain on the PR branch. The PR includes CPU measurements and test instructions.
+
 ### Graphics
 
 - Native F4 **VSync** now controls display synchronization without changing guest timing. If an older build saved `vsync = false`, see the [README](README.md) to restore 60 Hz timing. [Draft PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22) is pending upstream. Manual F4 and restart checks remain pending.

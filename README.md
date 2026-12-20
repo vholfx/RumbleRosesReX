@@ -12,6 +12,8 @@
 
 All three changes are on fork main and pending upstream review.
 
+**Pending performance work.** [Draft PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) reduces CPU polling during frame waits and removes a duplicate vertex declaration lookup per native draw. These changes remain on the PR branch.
+
 **Documentation.** Restored the fork changelog here. The [full changelog](CHANGELOG.md) groups changes by release. [Contributor instructions](AGENTS.md) cover maintaining both changelogs and keeping the desktop responsive during tests.
 
 ### v1.7.0 and earlier
