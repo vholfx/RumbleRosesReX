@@ -6,13 +6,19 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ## Unreleased
 
+### [Upstream v1.8.1](https://github.com/360recomper/RumbleRosesReX/releases/tag/v1.8.1)
+
+- Title Update 2 now supports free camera, freeze, frame stepping, orbit and photos. The Locker Room camera moves around the wrestlers in both game versions. The flat background stays still.
+- F4 Game options now work with Title Update 2, including entrance shortcuts, Fantasia, Non-Non, Sebastian and Customize sliders.
+- Japanese voices now work with the mod pack's extra entrance songs. The game combines the sound banks locally and keeps modded opening and credits movies. You still need your own Japanese disc.
+
 ### Performance
 
 - Merged [PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) into the fork. Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer reuses the vertex declaration within each draw. Both changes apply automatically and preserve the 60 Hz target. Upstream review and full gameplay validation remain pending.
 
 ### Graphics
 
-- Native F4 **VSync** now controls display synchronization without changing guest timing. If an older build saved `vsync = false`, see the [README](README.md) to restore 60 Hz timing. [Draft PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22) is pending upstream. Manual F4 and restart checks remain pending.
+- Native F4 **VSync** now controls display synchronization without changing guest timing. If an older build saved `vsync = false`, see the [README](README.md) to restore 60 Hz timing. [PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22) is pending upstream. Manual F4 and restart checks remain pending.
 
 ### Testing
 
@@ -20,7 +26,7 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ### Free camera
 
-- Merged [PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20) into the fork. It remains open upstream. Enable **Free camera on freeze** in F4 in the base game to freeze gameplay and enter free camera with Back. Press Back again to leave the camera in place and return control to your wrestler. The option defaults to off.
+- Merged [PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20) into the fork. It remains open upstream. Enable **Free camera on freeze** in F4 with or without Title Update 2 to freeze gameplay and enter free camera with Back. Press Back again to leave the camera in place and return control to your wrestler. The option defaults to off.
   - Opening or closing Quick settings with F4 or Back + Start preserves the current camera and freeze state. Start pauses on release so either button can come first in the shortcut.
   - After resuming a match with the camera in place, player one's left stick moves the wrestler relative to the visible view.
 
