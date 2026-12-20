@@ -8,7 +8,7 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ### Testing
 
-- Scripted tests now suppress controller vibration on all pads. Normal play keeps vibration enabled.
+- Scripted tests now suppress controller vibration on all pads. Normal play keeps vibration enabled. [Draft PR #21](https://github.com/360recomper/RumbleRosesReX/pull/21) is pending upstream.
 
 ### Pending upstream
 
