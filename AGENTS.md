@@ -18,6 +18,8 @@ New-Item -ItemType HardLink -Path "$a\default.xex" -Target "$shared\default.xex"
 
 ## Unattended matches
 
+Disable controller rumble for every unattended run. Use `--input_script=<path>` even for custom private desktop probes. The patched SDK suppresses vibration on all controllers while a script is configured. `local/rrxx-probe.py` already passes this flag. Rebuild and stage `rexruntime.dll` before using older test installs. Muting audio alone leaves vibration enabled.
+
 Use `$run = "$tree\out\cheats"`. Stage the worktree build in `$run\game`, junction its assets to `$a`, and copy the install's game TOML with `fullscreen = false`. Copy `..\saves` excluding cache into `$run\saves` once. Never link saves. No visible consoles or focus stealing.
 
 - `python local/rrxx-probe.py start "$run"` runs windowed, muted on a private desktop. SDK input script loads the copied save and selects Exhibition Singles (~75 s). Other scripts via `--script local/tag.txt`, `local/phm.txt`, or `local/street.txt`. Timings depend on save and build.
