@@ -14,7 +14,7 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 
 ### Performance
 
-- Merged [PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) into the fork. Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer reuses the vertex declaration within each draw. Both changes apply automatically and preserve the 60 Hz target. Upstream review and full gameplay validation remain pending.
+- Merged [PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) into the fork. Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer reuses the vertex declaration within each draw. Both changes apply automatically and preserve the 60 Hz target. The frame fence checks passed on generated code for the base game and Title Update 2. Upstream review and full gameplay validation remain pending.
 
 ### Graphics
 
@@ -29,6 +29,7 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 - Merged [PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20) into the fork. It remains open upstream. Enable **Free camera on freeze** in F4 with or without Title Update 2 to freeze gameplay and enter free camera with Back. Press Back again to leave the camera in place and return control to your wrestler. The option defaults to off.
   - Opening or closing Quick settings with F4 or Back + Start preserves the current camera and freeze state. Start pauses on release so either button can come first in the shortcut.
   - After resuming a match with the camera in place, player one's left stick moves the wrestler relative to the visible view.
+  - In the Locker Room, pressing Back to resume keeps the camera in place. Returning to the game camera restores each wrestler's original view.
 
 ### Documentation
 

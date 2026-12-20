@@ -7,10 +7,10 @@
 ### Unreleased · 2026-12-20
 
 - **[Upstream v1.8.1](https://github.com/360recomper/RumbleRosesReX/releases/tag/v1.8.1)** brings free camera and F4 Game options to Title Update 2. In the Locker Room, you can now move the camera around the wrestlers. Japanese voices work alongside the mod pack's entrance songs.
-- **Frame CPU usage** ([PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23)). Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer also skips a duplicate vertex declaration lookup per draw. Both changes apply automatically.
+- **Frame CPU usage** ([PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23)). Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer also skips a duplicate vertex declaration lookup per draw. Both changes apply automatically in the base game and Title Update 2.
 - **Native VSync** ([PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22)). F4 now changes display synchronization without changing the game's 60 Hz timing. Manual verification of the saved setting after a restart is pending.
 - **Scripted tests** ([draft PR #21](https://github.com/360recomper/RumbleRosesReX/pull/21)). Scripted input disables controller vibration. Normal play keeps vibration enabled.
-- **Free camera on freeze** ([PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20)). Enable this option in F4 with or without Title Update 2. Press **Back** to freeze and move the camera, then press **Back** again to resume from that view. Player one's movement follows the camera. Quick settings preserve the camera and freeze state.
+- **Free camera on freeze** ([PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20)). Enable this option in F4 with or without Title Update 2. Press **Back** to freeze and move the camera, then press **Back** again to resume from that view. Player one's movement follows the camera. In the Locker Room, the view stays in place after you resume. Quick settings preserve the camera and freeze state.
 
 PRs #20–23 are on fork main and pending upstream review.
 
