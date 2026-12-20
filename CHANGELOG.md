@@ -9,6 +9,7 @@ This fork starts at [upstream v1.5c, `d43dfce`](https://github.com/360recomper/R
 ### Pending upstream
 
 - [PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20) adds **Free camera on freeze** to F4 in the base game. With this option enabled, Back freezes gameplay and enters free camera. Press Back again to leave the camera in place and return control to your wrestler. The option defaults to off.
+  - Opening or closing Quick settings with F4 or Back + Start preserves the current camera and freeze state. Start pauses on release so either button can come first in the shortcut.
 
 ### Documentation
 
