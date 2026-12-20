@@ -6,13 +6,12 @@
 
 ### Unreleased · 2026-12-20
 
+- **Frame CPU usage** ([draft PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23)). Windows builds now let the frame thread sleep while waiting for GPU command progress. The native renderer also skips a duplicate vertex declaration lookup per draw. Both changes apply automatically.
 - **Native VSync** ([draft PR #22](https://github.com/360recomper/RumbleRosesReX/pull/22)). F4 now changes display synchronization without changing the game's 60 Hz timing. Manual verification of the saved setting after a restart is pending.
 - **Scripted tests** ([draft PR #21](https://github.com/360recomper/RumbleRosesReX/pull/21)). Scripted input disables controller vibration. Normal play keeps vibration enabled.
 - **Free camera on freeze** ([PR #20](https://github.com/360recomper/RumbleRosesReX/pull/20)). Enable this option in F4 in the base game. Press **Back** to freeze and move the camera, then press **Back** again to resume from that view. Player one's movement follows the camera. Quick settings preserve the camera and freeze state.
 
-All three changes are on fork main and pending upstream review.
-
-**Pending performance work.** [Draft PR #23](https://github.com/360recomper/RumbleRosesReX/pull/23) reduces CPU polling during frame waits and removes a duplicate vertex declaration lookup per native draw. These changes remain on the PR branch.
+All four changes are on fork main and pending upstream review.
 
 **Documentation.** Restored the fork changelog here. The [full changelog](CHANGELOG.md) groups changes by release. [Contributor instructions](AGENTS.md) cover maintaining both changelogs and keeping the desktop responsive during tests.
 
@@ -177,6 +176,10 @@ Open Quick settings with **F4** or **Back + Start**. Gameplay keeps running if i
 | Infinite time | Removes the match time limit. Elapsed time keeps running. |
 
 Settings are saved in `game\RumbleRosesReX.toml`. The graphics backend, sharpening and the Mods switch are also in the F4 menu. Reset settings stay saved across restarts and later edits. When graphics settings are missing, the launcher and F4 both show 720p and 4× anisotropic filtering. Both preserve a saved 8× filtering setting.
+
+### Frame timing
+
+On Windows, the base game and TU2 automatically reduce CPU use while waiting for a frame to finish. This works with both native and emulated rendering. The game still targets 60 Hz.
 
 ### Game options (base game)
 
